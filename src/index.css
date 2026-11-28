@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #0d0c0f;
+  --bg-panel: #151319;
+  --bg-elevated: #1c1922;
+  --ink-cream: #f3eadf;
+  --ink-muted: #a69c93;
+  --accent-pink: #d495a3;
+  --accent-pink-soft: #e7b8c3;
+  --accent-lavender: #b4a0cc;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--bg-deep);
+    color: var(--ink-cream);
+    font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-display-logo {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Subtle analog film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Ambient artwork breathing when playing */
+@keyframes ambientBreathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 12px 40px -12px rgba(212, 149, 163, 0.25);
+  }
+  50% {
+    transform: scale(1.018);
+    box-shadow: 0 16px 48px -10px rgba(180, 160, 204, 0.34);
+  }
+}
+
+.animate-ambient-breathe {
+  animation: ambientBreathe 5.5s ease-in-out infinite;
+}
+
+/* Subtle playing equalizer bars */
+@keyframes eqBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-1 {
+  animation: eqBar 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.eq-bar-2 {
+  animation: eqBar 0.7s ease-in-out 0.2s infinite;
+  transform-origin: bottom;
+}
+
+.eq-bar-3 {
+  animation: eqBar 1.05s ease-in-out 0.35s infinite;
+  transform-origin: bottom;
+}
+
+/* Secret cat cute wiggle reaction */
+@keyframes catReact {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-7px) rotate(-6deg) scale(1.06);
+  }
+  55% {
+    transform: translateY(-4px) rotate(5deg) scale(1.08);
+  }
+  80% {
+    transform: translateY(-2px) rotate(-2deg) scale(1.03);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.animate-cat-react {
+  animation: catReact 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes floatHeart {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.7);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-26px) scale(0.9);
+  }
+}
+
+.animate-float-heart {
+  animation: floatHeart 1.3s ease-out forwards;
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-panel-in {
+  animation: panelFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes wordReveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-word-reveal {
+  display: inline-block;
+  opacity: 0;
+  animation: wordReveal 0.42s ease-out forwards;
+}
+
+/* Custom sleek range slider for seek & volume */
+input[type='range'].coffee-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].coffee-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+}
+
+input[type='range'].coffee-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #f3eadf;
+  border: 2px solid #d495a3;
+  margin-top: -4px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type='range'].coffee-range:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+  background: #ffffff;
+}
+
+input[type='range'].coffee-range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+}
+
+input[type='range'].coffee-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #f3eadf;
+  border: 2px solid #d495a3;
+  transition: transform 0.15s ease;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 149, 163, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 149, 163, 0.42);
+}
